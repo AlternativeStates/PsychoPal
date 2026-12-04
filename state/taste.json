@@ -1,32 +1,32 @@
 {
  "version": 1,
- "month": "2026-11",
- "written": "2026-11-23",
+ "month": "2026-12",
+ "written": "2026-12-04",
  "model": "claude-haiku-5-5",
  "marks": {
-  "liked": 16,
+  "liked": 21,
   "disliked": 1,
-  "total": 17,
-  "hash": "e99fc5a9"
+  "total": 22,
+  "hash": "35c068df"
  },
- "profile": "You favour psychedelic neuroscience in humans and animals, especially psilocybin, LSD, DMT and breathwork, examined through EEG, sleep physiology, PET receptor and synaptic density binding, and whole-brain dynamics such as criticality, vortex and control-energy models. Heart-brain coupling, meditation states and ketamine combined with neuromodulation also draw your attention. Clinical trial readouts in depression and mechanistic pharmacology of 5-HT2A signalling fit well. You are less interested in glymphatic and CSF clearance physiology, and in funding or conference announcements that lack methodological content.",
+ "profile": "You favour psychedelic neuroscience in humans and animal models, especially studies tracking psilocybin, LSD and ketamine effects on neuroplasticity, sleep, EEG dynamics and depression, with PET receptor and synaptic density work as a strong draw. You also value neurodynamics framed around criticality, connectome and whole-brain dynamics, and heart or breath linked to brain states. Clinical trials in psychiatric disorders are welcome when they include mechanistic readouts. You are less interested in neuromodulation device trials for motor recovery, stroke rehabilitation, and broad cognitive or language neuroscience without a pharmacological or dynamical angle.",
  "boost": [
   "psilocybin",
-  "5-hydroxytryptamine",
+  "lsd",
+  "5-ht2a receptor",
   "synaptic density",
   "eeg",
   "criticality",
-  "neural dynamics",
-  "heart-brain",
+  "neuroplastic",
   "ketamine"
  ],
  "penalise": [
-  "glymphatic",
-  "cerebrospinal fluid",
-  "interstitial fluid",
-  "funding call",
-  "sleep-wake",
-  "astrocyte"
+  "temporal interference",
+  "stroke",
+  "upper extremity",
+  "motor recovery",
+  "language",
+  "sham-controlled"
  ],
- "cost_usd": 0.000471
+ "cost_usd": 0.0005283
 }

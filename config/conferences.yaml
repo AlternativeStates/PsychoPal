@@ -119,3 +119,19 @@ items:
     source: sweep
     added: 2026-11-21
     location: "Europe"
+
+  - id: sweep-ismrm-annual-meeting-exhibition
+    name: "ISMRM Annual Meeting & Exhibition"
+    url: "https://www.ismrm.org/"
+    organiser: "International Society for Magnetic Resonance in Medicine"
+    notes: "Main venue for MRI and PET-MR methods work."
+    source: sweep
+    added: 2026-12-04
+
+  - id: sweep-snmmi-annual-meeting
+    name: "SNMMI Annual Meeting"
+    url: "https://www.snmmi.org/"
+    organiser: "Society of Nuclear Medicine and Molecular Imaging"
+    notes: "Major PET meeting covering tracers, kinetic modelling and neuro-PET."
+    source: sweep
+    added: 2026-12-04

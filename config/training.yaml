@@ -70,3 +70,29 @@ items:
     source: sweep
     added: 2026-11-21
     location: "Okinawa, Japan"
+
+  - id: sweep-the-virtual-brain-tvb-workshops
+    name: "The Virtual Brain (TVB) workshops"
+    url: "https://www.thevirtualbrain.org/"
+    organiser: "The Virtual Brain team"
+    notes: "Hands-on training in whole-brain modelling, which fits his neurodynamics and whole-brain model interests."
+    source: sweep
+    added: 2026-12-04
+
+  - id: sweep-computational-systems-neuroscience-cours
+    name: "Computational & Systems Neuroscience course"
+    url: "https://meetings.cshl.edu/courseshome.aspx"
+    organiser: "Cold Spring Harbor Laboratory"
+    notes: "Intensive course on computational and systems neuroscience methods."
+    source: sweep
+    added: 2026-12-04
+    location: "Cold Spring Harbor, USA"
+
+  - id: sweep-neurohackademy
+    name: "Neurohackademy"
+    url: "https://neurohackademy.org/"
+    organiser: "University of Washington eScience Institute"
+    notes: "Summer school on neuroimaging analysis and data science, with a focus on reproducible methods."
+    source: sweep
+    added: 2026-12-04
+    location: "Seattle, USA"

@@ -121,3 +121,21 @@ items:
     source: sweep
     added: 2026-11-21
     location: "UK"
+
+  - id: sweep-schmidt-science-fellows
+    name: "Schmidt Science Fellows"
+    url: "https://www.schmidtsciencefellows.org/"
+    funder: "Schmidt Sciences / Rhodes Trust"
+    notes: "International postdoctoral programme for moving into a new field, for example combining PET and EEG with computational modelling."
+    source: sweep
+    added: 2026-12-04
+    location: "international"
+
+  - id: sweep-lister-institute-research-prize
+    name: "Lister Institute Research Prize"
+    url: "https://www.lister-institute.org.uk/"
+    funder: "Lister Institute of Preventive Medicine"
+    notes: "UK award for early-independence researchers in biomedical science, relevant if he is building his own group."
+    source: sweep
+    added: 2026-12-04
+    location: "UK"
