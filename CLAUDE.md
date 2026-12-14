@@ -26,6 +26,16 @@ Weekly literature/funding/events feed for Claudio Agnorelli (Centre for Psychede
   found cron-job.org + a token too complicated).
   Each build saves the key-check verdict (no key shape, no workspace ID) in `state/claude_check.json`. The Claude key is the
   GitHub secret `PSYCHOPAL_2027` (fallback `ANTHROPIC_API_KEY`), exposed to scripts as env `ANTHROPIC_API_KEY`; 1-year key, expires 2027-11-21.
+- Funding (Dec 2026): `major: true` schemes in funding.yaml (Wellcome, MRC, UKRI FLF, NIHR, ERC) form the always-shown "Major funders"
+  box (edition JSON `funders`; status = live linked call, else page label via `opportunities.page_status`, else Claude's last
+  reading, else "check"). New calls: UKRI RSS + NIHR list (`opportunities.nihr`), flag `_call`, shown before watched pages.
+  `call_feed` + `call_match` link a scheme to its new rounds: the call is force-kept, sets `scheme`, replaces the scheme's card that
+  week and is stored as `live_call` (box shows open until it closes; 12 weeks if no closing date). Pages marked seen while Claude
+  was off are read `unread_pages_per_week` at a time. A same-week rebuild keeps the earlier build's opportunity cards
+  (`run_weekly.keep_earlier_opportunities`). Synced marks contain empty-id leaves ("ni\t"): never treat "" as an id.
+- Ranking (Dec 2026): non-journal items -6 (`non_journal_penalty`), full conference papers -4 (`conference_paper_penalty`), venue
+  tiers +3/+1.5. Per-search caps scale with `sources.weeks_in` (PubMed 400/week, Europe PMC 3 pages/week); Europe PMC runs 8 searches
+  in parallel, 420 s budget (×2 for long periods); `truncated` in source stats lists searches that hit the cap.
 - Config lives in `config/` (queries.json = topics/weights; settings.yaml; watchlist YAMLs). Topics are ranked (Nov 2026):
   psychedelics > neuroimaging (incl. brain stimulation) > neuropsychopharm > bio_psychiatry > neurodynamics (merged with the old
   comp_neuro) > brain_body; quotas in settings `stream_quota`, ranking tilt in queries.json `scoring.stream_bonus`/`primary_stream`. State in `state/` (committed by CI).

@@ -66,8 +66,8 @@ def _body(it):
     return it.get("abstract") or it.get("summary") or it.get("description") or it.get("page_text") or it.get("notes") or ""
 
 def sendable(it):
-    """Watched pages and UKRI calls always go to Claude (dates, relevance); anything else needs a real abstract/description."""
-    return it.get("page_text") is not None or bool(it.get("_ukri")) or len(_body(it).strip()) >= MIN_BODY
+    """Watched pages and new UKRI / NIHR calls always go to Claude (dates, relevance); anything else needs a real abstract/description."""
+    return it.get("page_text") is not None or bool(it.get("_call")) or len(_body(it).strip()) >= MIN_BODY
 
 def item_text(it, cfg=None):
     """Compact, model-facing description of one item."""

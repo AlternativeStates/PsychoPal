@@ -63,7 +63,7 @@ def scale_for_period(settings, days):
         quota[k] = [sc(lo, 0), sc(hi)]
     s["stream_quota"] = quota
     s["min_per_stream"] = sc(settings.get("min_per_stream", 2), 0)
-    for k in ("max_per_stream", "tool_papers_max", "trials_max", "ukri_max", "tool_releases_max", "buzz_discover"):
+    for k in ("max_per_stream", "tool_papers_max", "trials_max", "ukri_max", "nihr_max", "tool_releases_max", "buzz_discover"):
         if k in settings:
             s[k] = sc(settings[k], 0 if k == "buzz_discover" else 1)
     if (settings.get("wider") or {}).get("cards"):
@@ -95,6 +95,8 @@ def read_user_state():
         if e.get("d") or "\t" not in k:
             continue
         kind, iid = k.split("\t", 1)
+        if not iid:          # sync.js keeps an empty mark list as a "ni\t" leaf: that is no mark (as an id "" it hid every UKRI call)
+            continue
         if kind in ("like", "more"):
             out["liked"].add(iid)
         elif kind in ("dislike", "ni"):
@@ -180,6 +182,16 @@ def stage(name, health, stats, fn, *a, **kw):
         health.append(f"{name} unavailable this week ({type(e).__name__})")
         stats.setdefault("failures", {})[name] = f"{type(e).__name__}: {str(e)[:300]}"
         return None
+
+OPP_KINDS = ("funding", "conference", "training")
+
+def keep_earlier_opportunities(prev_rows, week, opp_cards, disliked):
+    """Opportunity cards an earlier build of this same week showed (e.g. the app's "so far" refresh, then Monday's run). Their pages
+    now count as read, so the rebuild would not show them again and they would vanish from the feed and the archive."""
+    ids, titles = {c["id"] for c in opp_cards}, {(c["kind"], c.get("title")) for c in opp_cards}
+    return [{k: v for k, v in r.items() if k != "week"} for r in prev_rows
+            if r.get("week") == week and r.get("kind") in OPP_KINDS and r.get("id") not in disliked
+            and r.get("id") not in ids and (r.get("kind"), r.get("title")) not in titles]
 
 def main():
     ap = argparse.ArgumentParser()
@@ -279,6 +291,9 @@ def main():
         if r:
             opp_items, opp_ctx = r
             stats["opportunities"] = opp_ctx["stats"]
+            for k, name in (("ukri_error", "UKRI"), ("nihr_error", "NIHR")):
+                if opp_ctx["stats"].get(k):
+                    health.append(f"the {name} list of new funding calls could not be read this week")
 
     # drop anything hidden with 👎 and de-duplicate ids
     seen, uniq = set(), []
@@ -289,28 +304,28 @@ def main():
     cards = uniq
 
     # Claude: card text for new items only (opportunity pages: only new/changed versions)
-    to_write = cards + [i for i in opp_items if i.get("_extract") or i.get("_ukri")]
+    to_write = cards + [i for i in opp_items if i.get("_extract") or i.get("_call")]
     stage("summarise", health, stats, summarise, to_write, llm_cfg, stats, limit=a.llm_limit, run_spent=spent())
     if stats.get("llm", {}).get("error"):
         health.append("card text fell back to scripted summaries for some items (Claude unavailable)")
     alerts += claude_alerts(stats.get("llm", {}), settings, a.no_llm)
 
-    deadlines = []
+    deadlines, opp_cards = [], []
     if opp_ctx:
         r = stage("opportunities_finalise", health, stats, opportunities.finalise, opp_items, opp_ctx, settings, shown_before)
         if r:
             opp_cards, deadlines = r
-            cards = opp_cards + cards
+    cards = opp_cards + keep_earlier_opportunities(prev, week, opp_cards, us["disliked"]) + cards
     edition = {"week": week, "label": edition_label(week, end), "start": str(start), "end": str(end),
                "generated": dt.datetime.now().isoformat(timespec="seconds"), "cards": cards, "deadlines": deadlines, "health": health,
-               "alerts": alerts, "taste": prefs.public(taste, settings, us)}
+               "alerts": alerts, "taste": prefs.public(taste, settings, us), "funders": (opp_ctx or {}).get("funders") or []}
     n = build_site.write_edition(edition, settings)
 
     # archive state: one row per card per week (idempotent on re-runs of the same week)
     rows = [r for r in prev if r.get("week") != week]
     for c in cards:
         rows.append({k: c.get(k) for k in build_site.CARD_FIELDS if c.get(k) not in (None, "", [], False)}
-                    | {"week": week, "snippet": (c.get("abstract") or c.get("description") or "")[:500]})
+                    | {"week": week, "snippet": (c.get("abstract") or c.get("description") or c.get("snippet") or "")[:500]})
     os.makedirs(STATE, exist_ok=True)
     tmp = os.path.join(STATE, "items.jsonl.tmp")
     with open(tmp, "w", encoding="utf-8") as f:

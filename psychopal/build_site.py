@@ -22,6 +22,8 @@ def write_edition(ed, settings):
            "cards": cards, "deadlines": ed.get("deadlines", []), "health": ed.get("health", []), "alerts": ed.get("alerts", [])}
     if ed.get("taste"):
         out["taste"] = ed["taste"]          # what Claude learned from the marks (shown at the top of the feed)
+    if ed.get("funders"):
+        out["funders"] = ed["funders"]      # "Major funders" box: Wellcome, MRC, NIHR, ERC... schemes and their status this week
     write_json(os.path.join(data, "weeks", f"{week}.json"), out, indent=None)
     idx = load_json(os.path.join(data, "index.json"), default={"weeks": []})
     weeks = [w for w in idx["weeks"] if w["week"] != week]

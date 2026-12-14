@@ -95,6 +95,16 @@ button{font-family:inherit}
 .taste{margin:14px 0 4px}
 .taste summary{cursor:pointer;color:var(--tx);font-weight:600}
 .taste p{margin:8px 0 0;line-height:1.45}
+/* "Major funders" box: one row per scheme with a status pill */
+.funders{margin:14px 0 4px}
+.funders summary{cursor:pointer;color:var(--tx);font-weight:600}
+.funders h4{margin:12px 0 2px;font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--dim)}
+.fr{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-top:1px solid var(--line)}
+.fr a{color:var(--tx);font-weight:600;text-decoration:none}
+.fr p{margin:2px 0 0;line-height:1.4}
+.fs{flex:none;min-width:96px;text-align:center;font-size:11px;font-weight:700;letter-spacing:.03em;border-radius:6px;padding:2px 6px;border:1px solid var(--line);color:var(--dim)}
+.fs.good{color:var(--good);border-color:color-mix(in srgb,var(--good) 40%,transparent)}
+.fs.warn{color:var(--warn);border-color:color-mix(in srgb,var(--warn) 40%,transparent)}
 .pick{margin:0 0 6px;font-size:12.5px;color:var(--dim);line-height:1.35}
 .acts .ask:hover{color:var(--accent)}
 .alert{margin:16px 2px 0;padding:10px 14px;border-radius:12px;font-size:14px;line-height:1.4;color:var(--tx);

@@ -8,21 +8,29 @@ A weekly, phone-friendly feed that keeps you on top of:
   2. **Neuroimaging & brain stimulation** (4–7): technical EEG/MEG, fMRI, PET and MRI methods; TMS, TMS-EEG, tDCS/tACS, ultrasound, DBS.
   3. **Neuropsychopharmacology** (3–6): ketamine, stimulants (cocaine, amphetamine, methylphenidate), cannabis, serotonin PET and
      other psychopharmacology.
-  4. **Biological psychiatry** (3–5): depression, addiction and PTSD, mainly preclinical (stress, fear and drug-seeking models),
-     plus key human biology (biomarkers, genetics, post-mortem, imaging).
+  4. **Biological psychiatry** (3–6): metabolic psychiatry first (mitochondria and brain energy, insulin resistance, ketogenic
+     diet, GLP-1 drugs, metabolomics), then depression, addiction and PTSD, mainly preclinical (stress, fear and drug-seeking
+     models), plus key human biology (biomarkers, genetics, post-mortem, imaging).
   5. **Neural dynamics & computational neuroscience** (2–5): EEG complexity, criticality, waves, aperiodic activity, information
      theory, whole-brain and neural-mass models, DCM, computational psychiatry.
   6. **Brain–body coupling** (2–4): heart, breath and gut rhythms and the brain; interoception.
 
   About 25 a week: a pinned "Top 5 for you", then each topic's minimum (one paper per sub-area first, e.g. ketamine, stimulants,
   cannabis), then the best of the rest. Higher topics get a small ranking bonus, so the Top 5 also leans towards psychedelics. A variety
-  rule skips near-duplicates of a paper already picked; case reports, narrative reviews in weaker journals, oncology papers (outside
-  psychedelics) and acupuncture/herbal-medicine papers rank lower.
+  rule skips near-duplicates of a paper already picked; case reports, narrative reviews in weaker journals, editorials, oncology
+  papers (outside psychedelics) and acupuncture/herbal-medicine papers rank lower, and book chapters, theses, repositories and
+  conference abstracts rank much lower (-6: they should not take a journal paper's slot). Full conference papers (SIGGRAPH, IEEE,
+  MICCAI) get -4: on topic they can still make it in, but not ahead of an equally on-topic journal paper. Journals in the two venue
+  tiers get +3 / +1.5.
 - **Wider science** (low priority): 4 cards a week from broad journals (Nature, Science, Cell, PNAS, eLife…) and papers or preprints
   from any field that many people are posting about on Bluesky. Ranked by journal, attention and brain/behaviour topics, not by
   similarity to your work. Never in the Top 5.
-- **Funding** for your career stage (Wellcome, MRC, UKRI, Royal Society, Leverhulme, MSCA, ERC, EMBO, HFSP, BBRF, Imperial…)
-  plus new UKRI calls.
+- **Funding** for your career stage (Wellcome, MRC, UKRI, NIHR, Royal Society, Leverhulme, MSCA, ERC, EMBO, HFSP, BBRF, Imperial…)
+  plus new UKRI calls (incl. MRC) and new NIHR calls (postdoctoral awards, EME, mental-health topics). A **Major funders** box
+  lists the main schemes of Wellcome, MRC/UKRI, NIHR and ERC every week, each with its status (open, apply anytime, opens
+  soon, closed), whether or not anything changed; mark more schemes with `major: true` in `config/funding.yaml`. A new round of
+  one of these schemes in the UKRI or NIHR list (e.g. "Future Leaders Fellowships: round 12") comes as one NEW CALL card and shows
+  the scheme as open in the box, linked to the call, until it closes (`call_feed` + `call_match` in `funding.yaml`).
 - **Conferences** (Psychedelic Science, INSIGHT, ICPR, ASSC, OHBM, IPEG, NRM, ECNP…) and **training** (SPM, FSL, TMS-EEG, CPC Zurich…).
   A card appears when an entry is new or its web page changes. Deadline countdowns are switched off (`deadlines: false` in
   `config/settings.yaml`): deadlines live in your own calendar.
@@ -79,12 +87,17 @@ How the period is handled:
 The button needs phone sync to be connected: the same GitHub key does both (step F). With Claude on, a refresh costs about 1 cent.
 The first build of each month also runs the web sweep, about 25 cents.
 
-1. `psychopal/papers.py` queries PubMed, Europe PMC, OpenAlex, bioRxiv/medRxiv and arXiv, then removes duplicates. It scores papers
+1. `psychopal/papers.py` queries PubMed, Europe PMC (8 searches at a time, 7-minute budget), OpenAlex, bioRxiv/medRxiv and arXiv,
+   then removes duplicates; the per-search caps (PubMed 400, Europe PMC 600) grow with the period, so a 4-week catch-up keeps the
+   tail of the big searches. It scores papers
    by keyword groups (`config/queries.json`), imaging modality, named researchers, journal, and similarity to **your own papers**
    and your 👍. With Claude on, a capped re-rank and taste bonus are added before selection (see below).
 2. `psychopal/extras.py` adds trials from ClinicalTrials.gov, Catch-up classics from OpenAlex (one per topic), and Buzz from Bluesky
    and Hacker News. `psychopal/wider.py` picks the Wider science cards.
-3. `psychopal/opportunities.py` re-reads every watched funding, conference and training page and spots changes. It also adds new UKRI calls.
+3. `psychopal/opportunities.py` re-reads every watched funding, conference and training page and spots changes. It also adds new UKRI
+   calls (RSS feed) and new NIHR calls (its funding-opportunities list), reads each major scheme's status from its own page
+   (e.g. UKRI "Opportunity status: Closed", Wellcome "Apply anytime") and builds the Major funders box. A "page updated" card
+   appears only when Claude finds new status or dates on the page, or at most once every 4 weeks.
    Pages that block automated checks are marked `no_fetch: true` in the YAML. The card text is the `notes` written in the YAML (or, with Claude on, Claude's reading of the page).
 4. `psychopal/tools_watch.py` collects new GitHub releases, new neuro repositories and new JOSS papers.
 5. `psychopal/abstracts.py` writes the paper summaries. Structured abstracts (labelled Background / Methods / Results /
@@ -102,7 +115,7 @@ Claude only writes text, gives a small capped ranking bonus, and proposes watchl
 | Feature | What Claude does | Model | Cost per year |
 |---|---|---|---|
 | Card text (`summarise.py`) | Paper cards: Aim / Methods / Results / Conclusion written from the abstract, plus "Why it matters for you". Other cards: a short post. Only new items are sent, as a few direct requests (about 2 minutes), and the text is cached for good. A batch would be 50% cheaper but can take up to an hour (`llm.use_batch`). | Haiku 5.5 | ≈ $0.60 |
-| Pages (`opportunities.py`) | Reads changed funding, conference and course pages (status, dates; no countdowns), hides pages that are closed, and hides UKRI calls you can't apply for. | Haiku 5.5 (same batch) | included |
+| Pages (`opportunities.py`) | Reads changed funding, conference and course pages (status, dates; no countdowns), hides pages that are closed, and hides UKRI / NIHR calls you can't apply for. | Haiku 5.5 (same batch) | included |
 | Re-rank (`prefs.py`) | Rates the week's ~80-paper shortlist 1–5 for you, giving a bonus between −2.5 and +2.5 points. The edition cut-off is ≈ 17 points, so it reorders papers but can't pull in an off-topic one. | Haiku 5.5 | ≈ $0.10 |
 | Taste digest (`prefs.py`) | Monthly, once you have marked 10 or more cards (needs phone sync): writes a short profile of what you like plus a few terms to rank higher or lower (±1.5 points at most). It's shown at the top of the feed. | Haiku 5.5 | ≈ $0.02 |
 | Web sweep (`monthly_sweep.py`) | On the first run of each month, searches the web (6 searches at most) for funding, conferences and courses not on your lists. | Sonnet 5.5 | ≈ $2–4 |

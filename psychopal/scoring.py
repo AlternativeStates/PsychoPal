@@ -15,6 +15,10 @@ DROP_RE = re.compile(r"^(abstracts? (of|from)|proceedings of|abstract book|corre
                      r"peer review|decision letter|response to reviewers)", re.I)
 DROP_PT = {"Congress", "Published Erratum", "Retraction of Publication", "Retracted Publication", "Expression of Concern", "erratum", "retraction", "paratext"}
 LOW_PT = {"Editorial", "Comment", "Letter", "News", "editorial", "letter", "comment", "Interview", "Biography"}
+# not a journal paper (OpenAlex types): book chapters, theses, conference abstracts and proceedings should not take paper slots
+NONJOURNAL_PT = {"book-chapter", "book", "dissertation", "conference-paper", "conference-abstract", "proceedings-article",
+                 "proceedings", "report", "dataset", "peer-review", "standard", "reference-entry", "supplementary-materials", "libguides"}
+JOURNAL_PT = {"Journal Article", "research-article"}       # PubMed / Europe PMC say it is a journal article: trust them
 CASE_RE = re.compile(r"\bcase (report|series)\b|\ba case of\b|:\s*a case\b|\bcase study of an?\b|\bin an? \d+[- ]year[- ]old\b", re.I)
 CASE_PT = {"Case Reports", "case-report"}
 SYSTEMATIC_RE = re.compile(r"systematic|meta-analy|umbrella review|pooled analysis", re.I)
@@ -70,7 +74,7 @@ def compile_cfg(cfg):
     cfg["_byname"] = {g["name"]: g for g in cfg["groups"]}
     eng = cfg["scoring"].get("engineering_re")
     cfg["_eng"] = re.compile(eng, re.I) if eng else None
-    for key in ("off_field_re", "alt_medicine_re"):
+    for key in ("off_field_re", "alt_medicine_re", "non_journal_venue_re"):
         rx = cfg["scoring"].get(key)
         cfg["_" + key] = re.compile(rx, re.I) if rx else None
 
@@ -180,6 +184,28 @@ def is_narrative_review(rec):
 def is_dropped(rec):
     return bool(DROP_RE.search(rec.get("title") or "") or (set(rec.get("pubtypes") or []) & DROP_PT))
 
+def is_non_journal(cfg, rec):
+    """Book chapter, thesis, conference abstract/paper or report: a venue named like one (e.g. 'University of X repository',
+    'Routledge eBooks', 'Annual International Conference of the IEEE ...'), or an OpenAlex type that PubMed / Europe PMC do not
+    contradict by listing it as a journal article."""
+    rx = cfg.get("_non_journal_venue_re")
+    if rx and rx.search(rec.get("venue") or ""):
+        return True
+    pts = set(rec.get("pubtypes") or [])
+    return bool(pts & NONJOURNAL_PT) and not (pts & JOURNAL_PT)
+
+CONF_PAPER_PT = {"conference-paper", "proceedings-article", "proceedings"}
+CONF_VENUE_RE = re.compile(r"\b(conference|proceedings|symposium|workshop)\b", re.I)
+NOT_PAPER_RE = re.compile(r"abstract|\b(repository|e-?books?|thesis|theses|dissertations?|escholarship|congress)\b", re.I)
+
+def is_conference_paper(rec):
+    """A full conference paper (e.g. SIGGRAPH, IEEE EMBC, MICCAI): peer-reviewed, so it ranks less low than a thesis, book chapter,
+    repository item or meeting abstract (medical "congress" venues are abstracts)."""
+    venue, pts = rec.get("venue") or "", set(rec.get("pubtypes") or [])
+    if "conference-abstract" in pts or NOT_PAPER_RE.search(venue):
+        return False
+    return bool(pts & CONF_PAPER_PT) or bool(CONF_VENUE_RE.search(venue))
+
 WORD_RE = re.compile(r"[\w\-]+", re.U)
 def matched_terms(cfg, rec, groups, n=2):
     """The words that made a record match its strongest keyword groups (title first), e.g. ['psilocybin', 'SV2A']."""
@@ -288,6 +314,9 @@ def score_record(cfg, r, prof, start=None):
         parts["no_abstract"] = sc["no_abstract_penalty"]
     if set(r.get("pubtypes") or []) & LOW_PT:
         parts["low_type"] = sc["low_type_penalty"]
+    if is_non_journal(cfg, r):
+        parts["not_journal"] = (sc.get("conference_paper_penalty", -4.0) if is_conference_paper(r)
+                                else sc.get("non_journal_penalty", -6.0))
     if cfg["_eng"] and cfg["_eng"].search(text) and not any(g.startswith("psychedelic") for g in gs):
         parts["engineering"] = sc["engineering_penalty"]
     if any(x in (r.get("venue") or "").lower() for x in sc.get("repository_venues", [])):

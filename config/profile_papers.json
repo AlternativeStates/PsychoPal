@@ -128,6 +128,11 @@
    "manual": true,
    "title": "Interest: neurodynamics of EEG, MEG and fMRI",
    "abstract": "Brain dynamics and complexity, Lempel-Ziv complexity and entropy of EEG, criticality and metastability, information theory and integrated information decomposition, aperiodic 1/f spectral exponent and excitation inhibition balance, travelling waves, whole-brain models, neural mass models and dynamic causal modelling of psychedelic, ketamine and anaesthetic states."
+  },
+  {
+   "manual": true,
+   "title": "Interest: metabolic psychiatry",
+   "abstract": "Metabolic psychiatry and brain energy metabolism in depression, bipolar disorder, schizophrenia, addiction and chronic stress: mitochondrial function and bioenergetics, mitokines such as GDF15 and FGF21, insulin resistance and glucose metabolism, ketogenic diet, ketone bodies and beta-hydroxybutyrate, GLP-1 receptor agonists such as semaglutide for alcohol and substance use disorders, metabolomics and lipidomics, immunometabolism, and metabolic effects of psychedelics, ketamine and antidepressants."
   }
  ]
 }

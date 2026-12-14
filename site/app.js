@@ -194,6 +194,21 @@ function tasteHTML(t) {
   return `<details class="health taste"><summary>What Claude learned from your marks (${esc(t.month || "")}, ${esc(t.marks || 0)} marked cards)</summary>
     <p>${esc(t.profile || "")}</p>${list("Ranked a little higher", t.boost)}${list("Ranked a little lower", t.penalise)}</details>`;
 }
+// "Major funders" box (major: true in config/funding.yaml): every such scheme every week, with its status, whether or not its page changed
+const FSTAT = {open: ["Open", "good"], rolling: ["Apply anytime", "good"], upcoming: ["Opens soon", "warn"], closed: ["Closed", "mut"],
+               check: ["Check page", "mut"]};
+function fundersHTML(fs, open) {
+  fs = (fs || []).filter(f => !M.dislike[f.id]);
+  if (!fs.length) return "";
+  const now = fs.filter(f => f.status === "open" || f.status === "rolling");
+  let grp = null, rows = "";
+  for (const f of fs) {
+    if (f.funder !== grp) { grp = f.funder; rows += `<h4>${esc(grp)}</h4>`; }
+    const [lab, cls] = FSTAT[f.status] || FSTAT.check, u = safeUrl(f.url);
+    rows += `<div class="fr"><span class="fs ${cls}">${lab}</span><div>${u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(f.name)}</a>` : esc(f.name)}${f.note ? `<p>${esc(f.note)}</p>` : ""}</div></div>`;
+  }
+  return `<details class="health funders"${open ? " open" : ""}><summary>Major funders · ${now.length ? `open now: ${now.map(f => esc(f.name)).join(" · ")}` : "nothing open right now"}</summary>${rows}</details>`;
+}
 function weekHTML(w, first) {
   const cards = w.cards || [];
   const f = TABS.find(t => t[0] === S.tab)[2];
@@ -207,6 +222,7 @@ function weekHTML(w, first) {
     if (first && w.taste) h += tasteHTML(w.taste);
     h += section("Top 5 for you", vis.filter(c => c.top), "var(--accent)");
     if (first) h += strip(w);
+    if (first) h += fundersHTML(w.funders, false);
     h += section("Funding, events & training", vis.filter(c => ["funding", "conference", "training"].includes(c.kind)), "#c98a1b");
     for (const s of Object.keys(STREAMS)) if (!SIDE.includes(s)) h += section(STREAMS[s].label, vis.filter(c => c.kind === "paper" && !c.top && c.stream === s), STREAMS[s].c);
     h += section("New psychedelic trials", vis.filter(c => c.kind === "trial"), KINDS.trial.c);
@@ -224,6 +240,7 @@ function weekHTML(w, first) {
   } else {
     const kinds = {funding: ["funding"], events: ["conference"], training: ["training"]}[S.tab];
     if (first && kinds) h += strip(w, kinds);
+    if (first && S.tab === "funding") h += fundersHTML(w.funders, true);
     h += vis.length ? vis.map(card).join("") : '<p class="empty">Nothing new here this week.</p>';
   }
   return h;

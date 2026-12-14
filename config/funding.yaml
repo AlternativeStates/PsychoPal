@@ -1,28 +1,44 @@
 # Funding watchlist. PsychoPal re-reads each page weekly; deadlines/status are extracted automatically when a page changes.
 # Fields: id, name, url, funder, notes (eligibility, typical cycle), eligibility {max_years_post_phd, requires_moving_country},
 # optional deadline: YYYY-MM-DD (manual override), disabled: true (stop tracking). Add new schemes freely.
+# major: true = always listed in the "Major funders" box at the top of the feed's funding section, with the scheme's current status
+# (open / apply anytime / opens soon / closed), whether or not its page changed this week. New calls from these funders also come
+# as cards: MRC through the UKRI feed, NIHR through its funding-opportunities list.
+# call_feed (ukri | nihr) + call_match (regex, case ignored) link a scheme to its new rounds in that feed: a matching new call
+# (e.g. "Future Leaders Fellowships: round 12") is always kept, replaces the scheme's own card that week, and shows the scheme as
+# open in the box, with a link to the call, until the call closes.
 items:
   # ---- UK ----
   - id: wellcome-early-career
     name: Wellcome Early-Career Awards
     url: https://wellcome.org/research-funding/schemes/wellcome-early-career-awards
     funder: Wellcome
+    major: true
     notes: For early-career researchers ready to develop their own research identity; salary + up to £400k research expenses, usually 5 years. Normally no more than ~3 years of postdoctoral experience; UK/Ireland/LMIC-based.
   - id: wellcome-career-development
     name: Wellcome Career Development Awards
     url: https://wellcome.org/research-funding/schemes/wellcome-career-development-awards
     funder: Wellcome
+    major: true
     notes: For mid-career researchers with a track record, to establish an independent research programme.
   - id: mrc-cda
-    name: MRC Early Independence – Career Development Fellowship
+    name: "MRC Early Independence: Career Development Fellowship"
     url: https://www.ukri.org/opportunity/early-independence-career-development-fellowship/
     funder: Medical Research Council (UKRI)
-    notes: Successor to the MRC Career Development Award; for postdocs moving to independence; MRC remit (incl. mental health and neuroscience).
+    major: true
+    call_feed: ukri
+    call_match: 'early independence:? career development'
+    notes: Successor to the MRC Career Development Award, within UKRI's Fellowship Investment Framework; for postdocs moving to independence; MRC remit (incl. mental health and neuroscience). One round a year.
   - id: ukri-flf
     name: UKRI Future Leaders Fellowships
-    url: https://www.ukri.org/opportunity/?keywords=future+leaders+fellowships
+    # the latest round's page (round 11: academic call 2 Feb-16 Jun 2026); the UKRI search page ignored its keywords. Round 12
+    # comes through the UKRI feed (call_match) and then shows as open; update this url to the round 12 page when convenient.
+    url: https://www.ukri.org/opportunity/future-leaders-fellowship-round-11/
     funder: UKRI
-    notes: Long (4+3 year) fellowships for early-career researchers; host institution must support the application (internal selection at Imperial).
+    major: true
+    call_feed: ukri
+    call_match: 'future leaders fellowships?'
+    notes: Long (4+3 year) fellowships for researchers moving to independence; one round a year (academic call usually Feb-Jun); host institution must support the application (internal selection at Imperial).
   - id: royal-society-urf
     name: Royal Society University Research Fellowship
     url: https://royalsociety.org/grants-schemes-awards/grants/university-research/
@@ -39,14 +55,32 @@ items:
     eligibility: {max_years_post_phd: 4}
     deadline: "2027-02-18"   # entered by hand: the Leverhulme site blocks automated checks (verified Nov 2026 via university pages)
     no_fetch: true
-  - id: nihr-advanced-fellowship
-    name: NIHR Postdoctoral Award (successor to the Advanced Fellowship)
-    url: https://www.nihr.ac.uk/researchers/funding-opportunities
+  - id: nihr-postdoctoral-award
+    name: NIHR Postdoctoral Award
+    url: https://www.nihr.ac.uk/career-development/research-career-funding-programmes/postdoctoral/postdoctoral-award
     funder: NIHR
+    major: true
+    call_feed: nihr
+    call_match: 'postdoctoral award'
     notes: >-
-      2-5 years of salaried postdoctoral research plus training in applied health research. Calls usually open in October and April,
-      with submission in January and June; check the NIHR page for the exact dates.
-    no_fetch: true           # the NIHR site blocks automated checks; the monthly Claude sweep looks for new NIHR calls
+      Successor to the NIHR Advanced Fellowship: salaried time for postdoctoral research in applied health and care research, plus a
+      bespoke training and development programme. Rounds usually open twice a year.
+  - id: nihr-dse-award
+    name: NIHR Development and Skills Enhancement (DSE) Award
+    url: https://www.nihr.ac.uk/career-development/research-career-funding-programmes/postdoctoral/dse-award
+    funder: NIHR
+    major: true
+    call_feed: nihr
+    call_match: 'development and skills enhancement|\bDSE\b'
+    notes: Postdoctoral award for early- to mid-career researchers to gain specific skills or training for the next career stage (e.g. a new method); several cohorts a year.
+  - id: nihr-flf
+    name: NIHR Future Leaders Fellowship
+    url: https://www.nihr.ac.uk/career-development/research-career-funding-programmes/postdoctoral/flf
+    funder: NIHR
+    major: true
+    call_feed: nihr
+    call_match: 'future leaders? fellowship'
+    notes: Up to 7 years and £1.5M for senior postdocs moving to an independent, permanent position with their own team; opens once a year in October.
   - id: ams-starter-grants
     name: Academy of Medical Sciences – funding schemes
     url: https://acmedsci.ac.uk/grants-and-schemes
@@ -64,6 +98,7 @@ items:
     name: ERC Starting Grant
     url: https://erc.europa.eu/apply-grant/starting-grant
     funder: European Research Council
+    major: true
     notes: Up to €1.5M for 5 years; 2-7 years post-PhD; host in an EU/associated country (UK associated).
     eligibility: {max_years_post_phd: 7}
   - id: embo-postdoc
@@ -99,6 +134,7 @@ items:
     name: Wellcome Mental Health – funding calls
     url: https://wellcome.org/what-we-do/mental-health
     funder: Wellcome
+    major: true
     notes: Strategic mental-health programme; time-limited calls appear here.
   # ---- Imperial ----
   - id: imperial-icrf

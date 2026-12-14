@@ -19,7 +19,13 @@ def group_query(g, cfg, source):
         return _fill(g["query"], cfg)
     return None
 
+def weeks_in(start, end):
+    """Whole weeks the period spans (1 for a normal edition, up to 4 for a 28-day catch-up): per-search result caps scale with it,
+    so a long period does not lose the tail of the bigger searches."""
+    return max(1, -(-((end - start).days + 1) // 7))
+
 # ---------------- PubMed ----------------
+PUBMED_RETMAX = 400     # per search and week; the biggest search returns ~280 a week (Dec 2026)
 EUTILS = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/"
 def _ncbi_params(extra):
     p = {"tool": "psychopal", "email": MAILTO, **extra}
@@ -43,6 +49,7 @@ def pubmed(cfg, start, end, log):
     info = {"queries": 0, "query_errors": []}
     pmid_groups = {}
     queries = []
+    retmax = PUBMED_RETMAX * weeks_in(start, end)
     for g in cfg["groups"]:
         q = group_query(g, cfg, "pubmed")
         if q:
@@ -54,10 +61,13 @@ def pubmed(cfg, start, end, log):
     for name, q in queries:
         try:
             r = get(EUTILS + "esearch.fcgi", params=_ncbi_params({"db": "pubmed", "term": q, "datetype": "edat",
-                    "mindate": start.strftime("%Y/%m/%d"), "maxdate": end.strftime("%Y/%m/%d"), "retmode": "json", "retmax": 400}))
+                    "mindate": start.strftime("%Y/%m/%d"), "maxdate": end.strftime("%Y/%m/%d"), "retmode": "json", "retmax": retmax}))
             ids = r["esearchresult"].get("idlist", [])
             info["queries"] += 1
-            info.setdefault("per_group", {})[name] = int(r["esearchresult"].get("count", 0))
+            count = int(r["esearchresult"].get("count", 0))
+            info.setdefault("per_group", {})[name] = count
+            if count > len(ids):
+                info.setdefault("truncated", []).append(name)
             for i in ids:
                 pmid_groups.setdefault(i, set()).add(name)
         except Exception as e:
@@ -116,12 +126,50 @@ def pubmed(cfg, start, end, log):
 
 # ---------------- Europe PMC ----------------
 EPMC = "https://www.ebi.ac.uk/europepmc/webservices/rest/search"
-EPMC_BUDGET_S = 300     # normally 1-3 min; on 21 Nov 2026 the service was slow and took 18. After this, the remaining (lower-
+EPMC_BUDGET_S = 420     # normally 3-5 min; on 21 Nov 2026 the service was slow and took 18. After this, the remaining (lower-
                         # priority) groups are skipped: PubMed and OpenAlex cover most of the same papers. Logged as skipped_slow.
-def europepmc(cfg, start, end, log, budget_s=None, clock=time.time):
+EPMC_WORKERS = 8        # searches run side by side: each takes 15-35 s (full records), so one after another only ~10 of the 42
+                        # fitted in the budget (Dec 2026); 6 at a time took 280 s of the then 300 s budget, 8 leave more room.
+EPMC_PAGES = 3          # pages of 200 per search and week (the biggest search had 814 hits in week 49 of 2026; the rest stay under 600)
+
+def _epmc_search(q, start, end, max_pages=EPMC_PAGES):
+    """One search, up to max_pages pages of 200: (hitCount, records, requests, error). Pages fetched before an error are kept."""
+    full, cursor, rows, pages, hits = f"({q}) AND (FIRST_PDATE:[{start} TO {end}])", "*", [], 0, 0
+    try:
+        while pages < max_pages:
+            r = get(EPMC, params={"query": full, "format": "json", "resultType": "core", "pageSize": 200, "cursorMark": cursor}, timeout=45)
+            pages += 1
+            if pages == 1:
+                hits = r.get("hitCount", 0)
+            batch = r.get("resultList", {}).get("result", [])
+            rows += batch
+            nxt = r.get("nextCursorMark")
+            if not nxt or nxt == cursor or len(batch) < 200:
+                break
+            cursor = nxt
+    except Exception as e:
+        return hits, rows, pages, str(e)
+    return hits, rows, pages, None
+
+def _epmc_record(x, name):
+    pts = (x.get("pubTypeList") or {}).get("pubType", [])
+    venue = ((x.get("journalInfo") or {}).get("journal") or {}).get("title") or (x.get("bookOrReportDetails") or {}).get("publisher") or ""
+    if x.get("source") == "PPR" and not venue:
+        venue = "Preprint"
+    authors = [clean(f'{a.get("firstName","")} {a.get("lastName","")}') if a.get("lastName") else a.get("fullName", "")
+               for a in (x.get("authorList") or {}).get("author", [])]
+    doi = norm_doi(x.get("doi"))
+    affs = " | ".join(a.get("affiliation", "") for a in (x.get("authorList") or {}).get("author", []) if a.get("affiliation"))[:600]
+    return {"title": clean(x.get("title")), "authors": authors, "venue": venue,
+            "date": x.get("firstPublicationDate", ""), "doi": doi,
+            "url": f"https://doi.org/{doi}" if doi else f'https://europepmc.org/article/{x.get("source")}/{x.get("id")}',
+            "abstract": clean(headings(x.get("abstractText"))), "source": "europepmc" + ("-preprint" if x.get("source") == "PPR" else ""),
+            "pmid": x.get("pmid"), "pubtypes": pts, "affiliations": affs, "groups": {name}}
+
+def europepmc(cfg, start, end, log, budget_s=None, clock=time.time, workers=EPMC_WORKERS):
+    from concurrent.futures import ThreadPoolExecutor
     info = {"queries": 0, "query_errors": [], "per_group": {}}
-    t0, budget_s = clock(), EPMC_BUDGET_S if budget_s is None else budget_s
-    out = {}
+    t0, budget_s = clock(), EPMC_BUDGET_S * min(2, weeks_in(start, end)) if budget_s is None else budget_s
     queries = []
     for g in cfg["groups"]:
         if "pubmed" in g and "europepmc" not in g and "query" not in g:
@@ -132,42 +180,33 @@ def europepmc(cfg, start, end, log, budget_s=None, clock=time.time):
     people = [p for p in cfg.get("named_researchers", {}).get("people", []) if not p.get("strict")]
     if people:
         queries.append(("named_researchers", " OR ".join(f'AUTH:"{p["surname"]} {p["first"][0]}"' for p in people)))
-    for qi, (name, q) in enumerate(queries):
-        if clock() - t0 > budget_s:                       # groups are in priority order, so the most important ones ran
-            info["skipped_slow"] = [n for n, _ in queries[qi:]]
-            log(f"europepmc: slow today, skipped {len(queries) - qi} of {len(queries)} searches after {budget_s} s")
-            break
-        full = f"({q}) AND (FIRST_PDATE:[{start} TO {end}])"
-        cursor, pages = "*", 0
-        try:
-            while pages < 3:
-                r = get(EPMC, params={"query": full, "format": "json", "resultType": "core", "pageSize": 200, "cursorMark": cursor}, timeout=45)
-                info["queries"] += 1; pages += 1
-                if pages == 1:
-                    info["per_group"][name] = r.get("hitCount", 0)
-                for x in r.get("resultList", {}).get("result", []):
-                    key = x.get("id")
-                    if key in out:
-                        out[key]["groups"].add(name); continue
-                    pts = (x.get("pubTypeList") or {}).get("pubType", [])
-                    venue = ((x.get("journalInfo") or {}).get("journal") or {}).get("title") or (x.get("bookOrReportDetails") or {}).get("publisher") or ""
-                    if x.get("source") == "PPR" and not venue:
-                        venue = "Preprint"
-                    authors = [clean(f'{a.get("firstName","")} {a.get("lastName","")}') if a.get("lastName") else a.get("fullName", "")
-                               for a in (x.get("authorList") or {}).get("author", [])]
-                    doi = norm_doi(x.get("doi"))
-                    affs = " | ".join(a.get("affiliation", "") for a in (x.get("authorList") or {}).get("author", []) if a.get("affiliation"))[:600]
-                    out[key] = {"title": clean(x.get("title")), "authors": authors, "venue": venue,
-                                "date": x.get("firstPublicationDate", ""), "doi": doi,
-                                "url": f"https://doi.org/{doi}" if doi else f'https://europepmc.org/article/{x.get("source")}/{x.get("id")}',
-                                "abstract": clean(headings(x.get("abstractText"))), "source": "europepmc" + ("-preprint" if x.get("source") == "PPR" else ""),
-                                "pmid": x.get("pmid"), "pubtypes": pts, "affiliations": affs, "groups": {name}}
-                nxt = r.get("nextCursorMark")
-                if not nxt or nxt == cursor or len(r.get("resultList", {}).get("result", [])) < 200:
-                    break
-                cursor = nxt
-        except Exception as e:
-            info["query_errors"].append(f"{name}: {e}")
+    def run(nq):
+        if clock() - t0 > budget_s:      # groups start in priority order, so the most important ones ran
+            return None
+        return _epmc_search(nq[1], start, end, EPMC_PAGES * weeks_in(start, end))
+    with ThreadPoolExecutor(max_workers=max(1, workers)) as ex:
+        results = list(ex.map(run, queries))
+    out, skipped = {}, []
+    for (name, _), res in zip(queries, results):      # merged in priority order, so the result does not depend on timing
+        if res is None:
+            skipped.append(name); continue
+        hits, rows, pages, err = res
+        info["queries"] += pages
+        if err:
+            info["query_errors"].append(f"{name}: {err}")
+        if pages:
+            info["per_group"][name] = hits
+            if hits > len(rows):
+                info.setdefault("truncated", []).append(name)
+        for x in rows:
+            key = x.get("id")
+            if key in out:
+                out[key]["groups"].add(name)
+            else:
+                out[key] = _epmc_record(x, name)
+    if skipped:
+        info["skipped_slow"] = skipped
+        log(f"europepmc: slow today, skipped {len(skipped)} of {len(queries)} searches after {budget_s} s")
     if not out and info["query_errors"]:
         raise FetchError("; ".join(info["query_errors"][:3]))
     info["records"] = len(out)

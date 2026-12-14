@@ -149,11 +149,11 @@ def test_finalise_hides_irrelevant_ukri_and_closed_pages(tmp_path, monkeypatch):
     monkeypatch.setattr(opportunities, "STATE_FILE", str(tmp_path / "opportunities.json"))
     st = {"entries": {}, "first_run_done": True}
     ctx = {"state": st, "today": dt.date(2026, 11, 16), "week": "2026-W47", "stats": {}}
-    items = [{"id": "u1", "kind": "funding", "title": "Studentship", "_ukri": True, "relevant": "no"},
-             {"id": "u2", "kind": "funding", "title": "MRC fellowship", "_ukri": True, "relevant": "yes"},
+    items = [{"id": "u1", "kind": "funding", "title": "Studentship", "_call": True, "relevant": "no"},
+             {"id": "u2", "kind": "funding", "title": "MRC fellowship", "_call": True, "relevant": "yes"},
              {"id": "p1", "kind": "conference", "entry": "conference:x", "title": "Closed meeting", "_extract": True, "status": "closed",
               "ai": True},
              {"id": "p2", "kind": "conference", "entry": "conference:y", "title": "Open meeting", "_extract": True, "status": "open",
               "ai": True}]
     cards, _ = opportunities.finalise(items, ctx, {"deadlines": False, "_llm_on": True}, set())
-    assert sorted(c["id"] for c in cards) == ["p2", "u2"] and ctx["stats"]["ukri_hidden"] == 1
+    assert sorted(c["id"] for c in cards) == ["p2", "u2"] and ctx["stats"]["calls_hidden"] == 1

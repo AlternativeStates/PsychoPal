@@ -13,7 +13,7 @@ stream_quota:
   psychedelics: [7, 10]       # all aspects of psychedelic research
   neuroimaging: [4, 7]        # technical EEG/MEG, fMRI, PET, MRI methods and brain stimulation
   neuropsychopharm: [3, 6]    # ketamine, stimulants (cocaine, amphetamine), cannabis, serotonin PET, other psychopharmacology
-  bio_psychiatry: [3, 5]      # depression, addiction, PTSD: mainly preclinical, plus key human biology
+  bio_psychiatry: [3, 6]      # metabolic psychiatry (first sub-area), depression, addiction, PTSD: mainly preclinical, plus human biology
   neurodynamics: [2, 5]       # neural dynamics & computational neuroscience
   brain_body: [2, 4]          # brain–body coupling
 min_per_stream: 2           # for any topic not listed in stream_quota
@@ -34,11 +34,16 @@ catchup_per_week: 2         # older, highly cited must-reads
 buzz_top: 30                # how many of the week's papers to check on Bluesky / Hacker News
 buzz_discover: 3            # extra "being discussed" papers found on Bluesky (0 = off)
 
-# Opportunities (funding, conferences, training): a card when an entry is new, its page changes, or UKRI posts a matching call
+# Opportunities (funding, conferences, training): a card when an entry is new, its page changes, or UKRI / NIHR post a matching
+# call. Schemes marked major: true in funding.yaml are also listed every week in the "Major funders" box, with their status.
 deadlines: false            # true = deadline countdown cards, "Upcoming deadlines" strip and days-left badges (off: deadlines live in your calendar)
 countdown_weeks: [8, 4, 2]  # (deadlines: true) reminder card this many weeks before a deadline
 deadline_strip_days: 90     # (deadlines: true) "Upcoming deadlines" strip horizon
-ukri_max: 6                 # max new UKRI opportunities per week
+ukri_max: 6                 # max new UKRI opportunities per week (incl. MRC calls)
+nihr_max: 4                 # max new NIHR calls per week (postdoctoral awards, EME, mental-health topics)
+unread_pages_per_week: 3    # watched pages never read by Claude (marked seen while it was off): Claude reads this many a week,
+                            # major funders first, each giving one "new on your radar" card
+page_update_min_weeks: 4    # a "page updated" card for the same page at most this often, unless Claude finds new status or dates
 
 # Tools
 tool_releases_max: 6        # max new software releases per week

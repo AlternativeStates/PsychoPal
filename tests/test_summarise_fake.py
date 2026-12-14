@@ -109,7 +109,7 @@ def test_writes_structured_summaries_and_caches(fake, use_batch):
 def test_other_cards_get_a_post_and_opportunity_fields(fake):
     fake()
     items = [{"id": "fu-1", "kind": "funding", "title": "Fellowship", "page_text": "Apply by 5 March 2027.", "notes": "x"},
-             {"id": "uk-1", "kind": "funding", "title": "UKRI studentship", "description": "PhD studentships.", "_ukri": True}]
+             {"id": "uk-1", "kind": "funding", "title": "UKRI studentship", "description": "PhD studentships.", "_call": True}]
     summarise.summarise(items, {**CFG, "use_batch": False}, {})
     assert items[0]["post"] == "Post for fu-1." and "sections" not in items[0]
     assert items[0]["status"] == "open" and items[0]["deadline"] == "2027-03-05"
