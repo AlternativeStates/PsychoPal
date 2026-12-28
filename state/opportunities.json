@@ -3,7 +3,7 @@
   "funding:wellcome-early-career": {
    "hash": "e03652d9d01e",
    "hash_week": "2026-W51",
-   "seen": "2026-12-20",
+   "seen": "2026-12-28",
    "card_id": "fu-b884feb9df",
    "extracted": true,
    "page_status": "rolling",
@@ -14,7 +14,7 @@
   "funding:wellcome-career-development": {
    "hash": "2f529aeb7a3a",
    "hash_week": "2026-W51",
-   "seen": "2026-12-20",
+   "seen": "2026-12-28",
    "card_id": "fu-ba6c93efac",
    "extracted": true,
    "page_status": "rolling",
@@ -25,7 +25,7 @@
   "funding:mrc-cda": {
    "hash": "4452d271f044",
    "hash_week": "2026-W51",
-   "seen": "2026-12-20",
+   "seen": "2026-12-28",
    "card_id": "fu-ea51702fcb",
    "extracted": true,
    "page_status": "closed",
@@ -36,7 +36,7 @@
   "funding:ukri-flf": {
    "hash": "5d087291470d",
    "hash_week": "2026-W51",
-   "seen": "2026-12-20",
+   "seen": "2026-12-28",
    "deadline": "2027-02-16",
    "card_id": "fu-25fb51598f",
    "extracted": true,
@@ -47,7 +47,7 @@
   "funding:royal-society-urf": {
    "hash": "beacceb4f247",
    "hash_week": "2026-W51",
-   "seen": "2026-12-20",
+   "seen": "2026-12-28",
    "card_id": "fu-f282aa43ec",
    "extracted": true,
    "page_status": "closed",
@@ -72,7 +72,7 @@
   "funding:msca-pf": {
    "hash": "66917941c063",
    "hash_week": "2026-W51",
-   "seen": "2026-12-20",
+   "seen": "2026-12-28",
    "card_id": "fu-ec431b8dba",
    "extracted": true,
    "page_status": "",
@@ -83,7 +83,7 @@
   "funding:erc-starting": {
    "hash": "2058701e18ce",
    "hash_week": "2026-W51",
-   "seen": "2026-12-20",
+   "seen": "2026-12-28",
    "card_id": "fu-b9ee714b98",
    "extracted": true,
    "page_status": "",
@@ -94,7 +94,7 @@
   "funding:embo-postdoc": {
    "hash": "2539100f62de",
    "hash_week": "2026-W51",
-   "seen": "2026-12-20",
+   "seen": "2026-12-28",
    "deadline": "2027-01-22",
    "card_id": "fu-b539feeeb4",
    "extracted": true,
@@ -106,7 +106,7 @@
   "funding:hfsp-postdoc": {
    "hash": "9cb3cf763b99",
    "hash_week": "2026-W51",
-   "seen": "2026-12-20",
+   "seen": "2026-12-28",
    "card_id": "fu-2cfaef6ade",
    "extracted": true,
    "deadline": "2027-05-04",
@@ -117,10 +117,10 @@
    "card_week": "2026-W51"
   },
   "funding:bbrf-young-investigator": {
-   "hash": "9304a14a3634",
-   "hash_week": "2026-W51",
-   "seen": "2026-12-20",
-   "card_id": "fu-3e807b5239",
+   "hash": "2c3dde509d4f",
+   "hash_week": "2026-W52",
+   "seen": "2026-12-28",
+   "card_id": "fu-7e2d869eec",
    "extracted": true,
    "page_status": "",
    "status": "closed",
@@ -129,7 +129,7 @@
   "funding:heffter": {
    "hash": "6d4f677005cf",
    "hash_week": "2026-W51",
-   "seen": "2026-12-20",
+   "seen": "2026-12-28",
    "card_id": "fu-25c299a260",
    "extracted": true,
    "page_status": "",
@@ -140,7 +140,7 @@
   "funding:wellcome-mental-health": {
    "hash": "f402dd176c4f",
    "hash_week": "2026-W51",
-   "seen": "2026-12-20",
+   "seen": "2026-12-28",
    "card_id": "fu-c1b3c95548",
    "extracted": true,
    "status": "unknown",
@@ -151,7 +151,7 @@
   "funding:imperial-icrf": {
    "hash": "710af92f0052",
    "hash_week": "2026-W51",
-   "seen": "2026-12-20",
+   "seen": "2026-12-28",
    "card_id": "fu-f827b6e715",
    "extracted": true,
    "page_status": "",
@@ -160,17 +160,20 @@
   },
   "funding:imperial-funding-opps": {
    "hash": "1e9fa6c178c9",
-   "hash_week": "2026-W48",
-   "seen": "2026-12-20",
+   "hash_week": "2026-W52",
+   "seen": "2026-12-28",
    "card_id": "fu-c006946263",
    "extracted": true,
-   "page_status": ""
+   "page_status": "",
+   "status": "unknown",
+   "ai_read": true,
+   "card_week": "2026-W52"
   },
   "conference:psychedelic-science": {
-   "hash": "748adcd98443",
-   "hash_week": "2026-W51",
-   "seen": "2026-12-20",
-   "card_id": "co-4e78130b1e",
+   "hash": "84fb83d64b43",
+   "hash_week": "2026-W52",
+   "seen": "2026-12-28",
+   "card_id": "co-4d68ae947e",
    "extracted": true,
    "event_dates": "3-7 May 2027",
    "status": "upcoming",
@@ -180,16 +183,19 @@
   },
   "conference:insight": {
    "hash": "d78fa95a3eaa",
-   "hash_week": "2026-W45",
-   "seen": "2026-12-20",
+   "hash_week": "2026-W52",
+   "seen": "2026-12-28",
    "card_id": "co-5dd07aa8fc",
    "extracted": true,
-   "page_status": ""
+   "page_status": "",
+   "status": "unknown",
+   "ai_read": true,
+   "card_week": "2026-W52"
   },
   "conference:icpr": {
    "hash": "5a852f3e8be0",
    "hash_week": "2026-W46",
-   "seen": "2026-12-20",
+   "seen": "2026-12-28",
    "card_id": "co-2a20826763",
    "extracted": true,
    "event_dates": "7-10 Jun 2028",
@@ -198,33 +204,40 @@
   },
   "conference:assc": {
    "hash": "759b9dd968d6",
-   "hash_week": "2026-W45",
-   "seen": "2026-12-20",
+   "hash_week": "2026-W52",
+   "seen": "2026-12-28",
    "card_id": "co-a7afa2df31",
    "extracted": true,
-   "page_status": ""
+   "page_status": "",
+   "event_dates": "16-19 Jun 2027",
+   "status": "upcoming",
+   "ai_read": true,
+   "card_week": "2026-W52"
   },
   "conference:ohbm": {
    "hash": "76d06d2a2715",
    "hash_week": "2026-W49",
-   "seen": "2026-12-20",
+   "seen": "2026-12-28",
    "card_id": "co-d673dfe022",
    "extracted": true,
    "status": "unknown",
    "page_status": ""
   },
   "conference:ipeg": {
-   "hash": "c2a71e80a354",
-   "hash_week": "2026-W45",
-   "seen": "2026-12-20",
-   "card_id": "co-9b6b102534",
+   "hash": "b5ab3f7aa12e",
+   "hash_week": "2026-W52",
+   "seen": "2026-12-28",
+   "card_id": "co-c68d452fd0",
    "extracted": true,
-   "page_status": ""
+   "page_status": "",
+   "status": "unknown",
+   "ai_read": true,
+   "card_week": "2026-W52"
   },
   "conference:nrm": {
    "hash": "8dbcea3f49ac",
    "hash_week": "2026-W45",
-   "seen": "2026-12-20",
+   "seen": "2026-12-28",
    "card_id": "co-8b46676562",
    "extracted": true,
    "page_status": ""
@@ -232,27 +245,27 @@
   "conference:brainpet": {
    "hash": "5b1859c8cff7",
    "hash_week": "2026-W46",
-   "seen": "2026-12-20",
+   "seen": "2026-12-28",
    "card_id": "co-ae6049fbf7",
    "extracted": true,
    "page_status": ""
   },
   "conference:ecnp": {
-   "hash": "63b286839f64",
-   "hash_week": "2026-W51",
-   "seen": "2026-12-20",
-   "card_id": "co-50b2d26423",
+   "hash": "a19163e388bb",
+   "hash_week": "2026-W52",
+   "seen": "2026-12-28",
+   "card_id": "co-fd250a4a9b",
    "extracted": true,
-   "status": "upcoming",
+   "status": "open",
    "page_status": "",
    "event_dates": "2027",
    "ai_read": true,
-   "card_week": "2026-W51"
+   "card_week": "2026-W52"
   },
   "conference:cinp": {
    "hash": "c6c56906a3d4",
    "hash_week": "2026-W49",
-   "seen": "2026-12-20",
+   "seen": "2026-12-28",
    "card_id": "co-16a4a76c12",
    "extracted": true,
    "event_dates": "7 Jan-18 Feb 2027",
@@ -262,7 +275,7 @@
   "conference:acnp": {
    "hash": "42934dab37a9",
    "hash_week": "2026-W51",
-   "seen": "2026-12-20",
+   "seen": "2026-12-28",
    "deadline": "2026-11-19",
    "card_id": "co-45a15e9385",
    "extracted": true,
@@ -275,7 +288,7 @@
   "conference:sobp": {
    "hash": "a9635fdce424",
    "hash_week": "2026-W45",
-   "seen": "2026-12-20",
+   "seen": "2026-12-28",
    "card_id": "co-dfe0ee64a4",
    "extracted": true,
    "page_status": ""
@@ -283,7 +296,7 @@
   "conference:bap": {
    "hash": "57ce4f34b52f",
    "hash_week": "2026-W51",
-   "seen": "2026-12-20",
+   "seen": "2026-12-28",
    "card_id": "co-f7872815a9",
    "extracted": true,
    "status": "unknown",
@@ -294,7 +307,7 @@
   "conference:breaking-convention": {
    "hash": "a6e056f24f59",
    "hash_week": "2026-W51",
-   "seen": "2026-12-20",
+   "seen": "2026-12-28",
    "card_id": "co-efd4381f18",
    "extracted": true,
    "page_status": "",
@@ -306,7 +319,7 @@
   "conference:fens": {
    "hash": "5d1ce0ec443e",
    "hash_week": "2026-W51",
-   "seen": "2026-12-20",
+   "seen": "2026-12-28",
    "card_id": "co-c6705a7e23",
    "extracted": true,
    "event_dates": "26-29 May 2027",
@@ -316,18 +329,19 @@
    "card_week": "2026-W51"
   },
   "conference:sfn": {
-   "hash": "28ebdd1f2486",
-   "hash_week": "2026-W46",
-   "seen": "2026-12-20",
-   "card_id": "co-329b105bda",
+   "hash": "1298b28a484e",
+   "hash_week": "2026-W52",
+   "seen": "2026-12-28",
+   "card_id": "co-43941aaf8d",
    "extracted": true,
    "status": "closed",
-   "page_status": ""
+   "page_status": "",
+   "ai_read": true
   },
   "conference:ccn": {
    "hash": "eb2ea4270f57",
    "hash_week": "2026-W51",
-   "seen": "2026-12-20",
+   "seen": "2026-12-28",
    "deadline": "2027-02-01",
    "card_id": "co-f918115f00",
    "extracted": true,
@@ -340,7 +354,7 @@
   "conference:cosyne": {
    "hash": "169fb2ad735d",
    "hash_week": "2026-W45",
-   "seen": "2026-12-20",
+   "seen": "2026-12-28",
    "card_id": "co-2900527c4e",
    "extracted": true,
    "page_status": ""
@@ -348,7 +362,7 @@
   "training:spm-course": {
    "hash": "8568c5ffd539",
    "hash_week": "2026-W45",
-   "seen": "2026-12-14",
+   "seen": "2026-12-28",
    "card_id": "tr-3d996d4215",
    "extracted": true,
    "page_status": ""
@@ -356,7 +370,7 @@
   "training:fsl-course": {
    "hash": "0b37c8317f73",
    "hash_week": "2026-W45",
-   "seen": "2026-12-20",
+   "seen": "2026-12-28",
    "card_id": "tr-52be515346",
    "extracted": true,
    "page_status": ""
@@ -364,7 +378,7 @@
   "training:fieldtrip-workshops": {
    "hash": "c7b6caf2d726",
    "hash_week": "2026-W50",
-   "seen": "2026-12-20",
+   "seen": "2026-12-28",
    "card_id": "tr-7573978dd2",
    "extracted": true,
    "status": "upcoming",
@@ -373,7 +387,7 @@
   "training:eeglab-workshops": {
    "hash": "6098d139a7ba",
    "hash_week": "2026-W45",
-   "seen": "2026-12-20",
+   "seen": "2026-12-28",
    "card_id": "tr-03d039551f",
    "extracted": true,
    "page_status": ""
@@ -381,7 +395,7 @@
   "training:tms-eeg-summer-school": {
    "hash": "c6eabeaf7d5e",
    "hash_week": "2026-W45",
-   "seen": "2026-12-20",
+   "seen": "2026-12-28",
    "card_id": "tr-3a91f178dc",
    "extracted": true,
    "page_status": ""
@@ -389,7 +403,7 @@
   "training:neuromatch": {
    "hash": "ee7514f2af2e",
    "hash_week": "2026-W45",
-   "seen": "2026-12-20",
+   "seen": "2026-12-28",
    "card_id": "tr-d6306859c4",
    "extracted": true,
    "page_status": ""
@@ -397,7 +411,7 @@
   "training:cpc-zurich": {
    "hash": "63278dcdd638",
    "hash_week": "2026-W45",
-   "seen": "2026-12-20",
+   "seen": "2026-12-28",
    "card_id": "tr-f96725dc9f",
    "extracted": true,
    "page_status": ""
@@ -415,7 +429,7 @@
   "training:brainhack": {
    "hash": "915f533c0426",
    "hash_week": "2026-W45",
-   "seen": "2026-12-20",
+   "seen": "2026-12-28",
    "card_id": "tr-7708b04241",
    "extracted": true,
    "page_status": ""
@@ -423,7 +437,7 @@
   "training:turku-pet-course": {
    "hash": "1d20ce67e9ba",
    "hash_week": "2026-W45",
-   "seen": "2026-12-20",
+   "seen": "2026-12-28",
    "card_id": "tr-c51d1a408f",
    "extracted": true,
    "page_status": ""
@@ -431,7 +445,7 @@
   "funding:sweep-rosetrees-trust-research-funding": {
    "hash": "af6316588409",
    "hash_week": "2026-W51",
-   "seen": "2026-12-20",
+   "seen": "2026-12-28",
    "status": "unknown",
    "card_id": "fu-6dbe668584",
    "extracted": true,
@@ -440,21 +454,21 @@
    "card_week": "2026-W51"
   },
   "conference:sweep-bna-festival-of-neuroscience": {
-   "hash": "6745eb380427",
-   "hash_week": "2026-W51",
-   "seen": "2026-12-20",
+   "hash": "64c8c92e7999",
+   "hash_week": "2026-W52",
+   "seen": "2026-12-28",
    "status": "upcoming",
-   "card_id": "co-d41ef0fd71",
+   "card_id": "co-992eb0061d",
    "extracted": true,
-   "event_dates": "7 Dec 2026",
+   "event_dates": "3 Feb 2027",
    "page_status": "",
    "ai_read": true,
-   "card_week": "2026-W51"
+   "card_week": "2026-W52"
   },
   "conference:sweep-bernstein-conference": {
    "hash": "b3a2056c6bea",
    "hash_week": "2026-W46",
-   "seen": "2026-12-20",
+   "seen": "2026-12-28",
    "event_dates": "28 Sep-1 Oct 2026",
    "status": "closed",
    "card_id": "co-7b3fdb0423",
@@ -464,7 +478,7 @@
   "conference:sweep-cns-computational-neuroscience-meeting": {
    "hash": "52c03ce23604",
    "hash_week": "2026-W51",
-   "seen": "2026-12-20",
+   "seen": "2026-12-28",
    "event_dates": "10-14 Jul 2027",
    "status": "closed",
    "card_id": "co-e48bda43d0",
@@ -475,7 +489,7 @@
   "conference:sweep-eanm-congress": {
    "hash": "152307f6911a",
    "hash_week": "2026-W46",
-   "seen": "2026-12-20",
+   "seen": "2026-12-28",
    "status": "unknown",
    "card_id": "co-a5d81d3bf3",
    "extracted": true,
@@ -484,7 +498,7 @@
   "training:sweep-okinawa-computational-neuroscience-cours": {
    "hash": "5034ec469dd1",
    "hash_week": "2026-W48",
-   "seen": "2026-12-20",
+   "seen": "2026-12-28",
    "status": "closed",
    "card_id": "tr-35c2084696",
    "extracted": true,
@@ -494,7 +508,7 @@
   "funding:sweep-schmidt-science-fellows": {
    "hash": "082e791ca730",
    "hash_week": "2026-W50",
-   "seen": "2026-12-20",
+   "seen": "2026-12-28",
    "status": "unknown",
    "card_id": "fu-386c37db02",
    "extracted": true,
@@ -503,7 +517,7 @@
   "funding:sweep-lister-institute-research-prize": {
    "hash": "b2b08a360eed",
    "hash_week": "2026-W51",
-   "seen": "2026-12-20",
+   "seen": "2026-12-28",
    "status": "upcoming",
    "card_id": "fu-247402fba2",
    "extracted": true,
@@ -512,33 +526,33 @@
    "card_week": "2026-W51"
   },
   "conference:sweep-ismrm-annual-meeting-exhibition": {
-   "hash": "35d284af119e",
-   "hash_week": "2026-W51",
-   "seen": "2026-12-20",
-   "event_dates": "08-13 May 2027",
+   "hash": "673d1c5794c2",
+   "hash_week": "2026-W52",
+   "seen": "2026-12-28",
+   "event_dates": "8-13 May 2027",
    "status": "upcoming",
-   "card_id": "co-555165d5c7",
+   "card_id": "co-6cf7af8fee",
    "extracted": true,
    "page_status": "",
    "ai_read": true,
-   "card_week": "2026-W51"
+   "card_week": "2026-W52"
   },
   "conference:sweep-snmmi-annual-meeting": {
-   "hash": "1a9b99176926",
-   "hash_week": "2026-W51",
-   "seen": "2026-12-20",
+   "hash": "2d7c96ef478e",
+   "hash_week": "2026-W52",
+   "seen": "2026-12-28",
    "status": "unknown",
-   "card_id": "co-12c625ed95",
+   "card_id": "co-4cbfa39be3",
    "extracted": true,
    "page_status": "",
    "ai_read": true,
    "card_week": "2026-W51"
   },
   "training:sweep-the-virtual-brain-tvb-workshops": {
-   "hash": "598fa2f5807c",
-   "hash_week": "2026-W51",
-   "seen": "2026-12-20",
-   "card_id": "tr-2c504fcbc1",
+   "hash": "cf20734c93e6",
+   "hash_week": "2026-W52",
+   "seen": "2026-12-28",
+   "card_id": "tr-9f10d6f2d0",
    "extracted": true,
    "status": "unknown",
    "page_status": "",
@@ -548,7 +562,7 @@
   "training:sweep-computational-systems-neuroscience-cours": {
    "hash": "cd6549ddeae6",
    "hash_week": "2026-W49",
-   "seen": "2026-12-20",
+   "seen": "2026-12-28",
    "card_id": "tr-ee5dc256c9",
    "extracted": true,
    "page_status": ""
@@ -556,7 +570,7 @@
   "training:sweep-neurohackademy": {
    "hash": "884c154bf57a",
    "hash_week": "2026-W49",
-   "seen": "2026-12-20",
+   "seen": "2026-12-28",
    "card_id": "tr-61eb84895e",
    "extracted": true,
    "page_status": ""
